@@ -14,7 +14,7 @@ const PageHader = () => {
     <div className="shadow-sm">
       <div className="max-w-5xl mx-auto p-2">
         <div className="flex justify-between">
-          <div className="my-auto">LOGO</div>
+          <div className="my-auto font-bold text-4xl text-gray-800">Feedio</div>
           <div className="flex ">
             <SignedOut>
               <div className="flex gap-3">
