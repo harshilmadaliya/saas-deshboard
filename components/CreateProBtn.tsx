@@ -13,12 +13,16 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
+import createProject from "@/actions/CreateProject";
+import CreateProSubmmitBtn from "./CreateProSubmmitBtn";
+import { Plus } from "lucide-react";
+
 const CreateProBtn = () => {
   return (
     <div>
       <Dialog>
         <DialogTrigger asChild>
-          <Button>Create Project</Button>
+          <Button className="rounded-full"><Plus /></Button>
         </DialogTrigger>
         <DialogContent className="rounded-md w-5/6">
           <DialogHeader>
@@ -26,7 +30,7 @@ const CreateProBtn = () => {
             <DialogDescription>
               Create a new project to get started
             </DialogDescription>
-            <div className="flex flex-col gap-4 pt-4 ">
+            <form className="flex flex-col gap-4 pt-4 " action={createProject}>
               <div className="flex flex-col sm:flex-row gap-3">
                 <div className="w-full flex flex-col gap-2 ">
                   <Label
@@ -35,7 +39,7 @@ const CreateProBtn = () => {
                   >
                     Name
                   </Label>
-                  <Input type="name" id="name" placeholder="Name" />
+                  <Input type="name" name="name" id="name" placeholder="Name" />
                 </div>
                 <div className="w-full flex flex-col gap-2 ">
                   <Label
@@ -44,28 +48,34 @@ const CreateProBtn = () => {
                   >
                     URL
                   </Label>
-                  <Input type="url" id="url" placeholder="https://example.com" />
+                  <Input
+                    type="url"
+                    id="url"
+                    name="url"
+                    placeholder="https://example.com"
+                  />
                 </div>
               </div>
               <div>
                 <div className="grid w-full gap-1.5">
                   <Label
-                    htmlFor="message"
+                    htmlFor="description"
                     className="px-1 font-semibold text-slate-700 mr-auto "
                   >
                     Description
                   </Label>
                   <Textarea
                     placeholder="Add description (optional)"
-                    id="message"
+                    id="description"
+                    name="description"
                   />
                 </div>
               </div>
-            </div>
+              <div className="ml-auto">
+                <CreateProSubmmitBtn />
+              </div>
+            </form>
           </DialogHeader>
-          <DialogFooter>
-            <Button size={"sm"}>Create Project</Button>
-          </DialogFooter>
         </DialogContent>
       </Dialog>
     </div>

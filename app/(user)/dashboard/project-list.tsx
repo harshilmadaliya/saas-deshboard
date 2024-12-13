@@ -1,0 +1,48 @@
+import React from "react";
+import { InferSelectModel } from "drizzle-orm";
+import { users } from "@/db/schema";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
+
+type Project = InferSelectModel<typeof users>;
+
+type props = {
+  projects: Project[];
+};
+
+const ProjectList = (props: props) => {
+  return (
+    <div>
+      <div className="grid grid-cols-3 gap-5 ">
+        {props.projects.map((projectDetail) => (
+          <div key={projectDetail.id} className="shadow-md rounded-md">
+            <Card className="">
+              <CardHeader>
+                <CardTitle>{projectDetail.name}</CardTitle>
+                <CardDescription>{projectDetail.description}</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p>Card Content</p>
+              </CardContent>
+              <CardFooter>
+                <Link className="ml-auto" href={`/project/${projectDetail.id}`}>
+                  <Button> View Project </Button>
+                </Link>
+              </CardFooter>
+            </Card>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default ProjectList;
