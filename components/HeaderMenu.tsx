@@ -1,21 +1,8 @@
 "use client";
 import {
-  Cloud,
   CreditCard,
   Folder,
-  Github,
-  Keyboard,
-  LifeBuoy,
-  LogOut,
-  Mail,
   Menu,
-  MessageSquare,
-  Plus,
-  PlusCircle,
-  Settings,
-  User,
-  UserPlus,
-  Users,
   X,
 } from "lucide-react";
 
@@ -26,12 +13,7 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuPortal,
   DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useState } from "react";

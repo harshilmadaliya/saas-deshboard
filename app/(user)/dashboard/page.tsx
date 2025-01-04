@@ -7,7 +7,6 @@ import ProjectList from "./project-list";
 import { eq } from "drizzle-orm";
 
 const page = async () => {
-
   const { userId } = await auth();
   // const user = await currentUser();
   if (!userId) {
@@ -16,7 +15,7 @@ const page = async () => {
   const userProjects = await db
     .select()
     .from(users)
-    .where(eq(users.userId, userId))
+    .where(eq(users.userId, userId));
 
   return (
     <div>
@@ -25,7 +24,17 @@ const page = async () => {
           <h1 className="font-semibold text-2xl my-auto">Your Projects</h1>
           <CreateProBtn />
         </div>
-        <ProjectList projects={userProjects} />
+        <div>
+          {userProjects.length == 0 ? (
+            <div>
+              <p className="text-base text-slate-900 text-center">
+                No Project avaiable...
+              </p>
+            </div>
+          ) : (
+            <ProjectList projects={userProjects} />
+          )}
+        </div>
       </div>
     </div>
   );

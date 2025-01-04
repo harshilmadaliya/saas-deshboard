@@ -1,8 +1,7 @@
 "use client";
-import React, { useState } from "react";
-import ReactDOM from "react-dom/client";
+import React from "react";
 
-import { avg, InferSelectModel } from "drizzle-orm";
+import { InferSelectModel } from "drizzle-orm";
 import { feedback } from "@/db/schema";
 
 import {
@@ -97,7 +96,7 @@ export const DensityFeature: TableFeature<any> = {
   createTable: <TData extends RowData>(table: Table<TData>): void => {
     table.setDensity = (updater) => {
       const safeUpdater: Updater<DensityState> = (old) => {
-        let newState = functionalUpdate(updater, old);
+        const newState = functionalUpdate(updater, old);
         return newState;
       };
       return table.options.onDensityChange?.(safeUpdater);

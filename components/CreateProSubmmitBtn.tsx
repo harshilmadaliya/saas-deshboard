@@ -11,10 +11,16 @@ const CreateProSubmmitBtn = () => {
       <Button>
         {pending ? (
           <>
-            <Loader2 /> "Creating..."
+          <div>
+
+            <Loader2 /> <p>Creating...</p>
+          </div>
           </>
         ) : (
-          "Create Project"
+          <div>
+
+          <p>Create Project</p>
+          </div>
         )}
       </Button>
     </div>

@@ -3,7 +3,6 @@ import { InferSelectModel } from "drizzle-orm";
 import { users } from "@/db/schema";
 import {
   Card,
-  CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
@@ -29,9 +28,9 @@ const ProjectList = (props: props) => {
                 <CardTitle>{projectDetail.name}</CardTitle>
                 <CardDescription>{projectDetail.description}</CardDescription>
               </CardHeader>
-              <CardContent>
+              {/* <CardContent>
                 <p>Card Content</p>
-              </CardContent>
+              </CardContent> */}
               <CardFooter>
                 <Link className="ml-auto" href={`/project/${projectDetail.id}`}>
                   <Button> View Project </Button>

@@ -1,12 +1,10 @@
 import {
-  ClerkProvider,
-  SignInButton,
-  SignedIn,
-  SignedOut,
-  UserButton,
+  ClerkProvider
 } from "@clerk/nextjs";
 import "./globals.css";
 import PageHader from "@/components/PageHader";
+import PageFooter from "@/components/PageFooter";
+
 export default function RootLayout({
   children,
 }: {
@@ -17,8 +15,8 @@ export default function RootLayout({
       <html lang="en">
         <body>
           <PageHader />
-
           {children}
+          <PageFooter />
         </body>
       </html>
     </ClerkProvider>

@@ -27,7 +27,7 @@ const page = async ({ params }: any) => {
 
   const oneProject = project[0];
 
-  console.log(project);
+  // console.log(project);
 
   // const project = await db.select().from(users).where(eq(users.id, projectId));
   return (
@@ -39,15 +39,19 @@ const page = async ({ params }: any) => {
         </Link>
       </div>
       <hr />
-      <div className="flex justify-between my-5">
-        <div>
+      <div className="flex justify-between my-5 ">
+        <div className="w-3/4">
           <h1 className="text-4xl font-semibold text-slate-800">
             {oneProject.name}
           </h1>
-          <p className="">{oneProject.description} jscm scascn,ckljasc </p>
+          <p className="">{oneProject.description}</p>
         </div>
-        <div className="my-auto">
-          <Link className=" flex gap-1 px-2 py-1 border-2 border-slate-300 rounded-lg bg-slate-100" href={`${oneProject.url}`}>
+        <div className="my-auto flex gap-3">
+          <Link className=" flex gap-1 px-2 py-1 border-2 border-slate-300 rounded-lg bg-slate-100" href={`/project/${oneProject.id}/instructions`}>
+            {/* <Globe className="w-5 my-auto" /> */}
+            <p className=" my-auto">Instructions</p>
+          </Link>
+          <Link className=" flex gap-1 px-2 py-1 border-2 border-slate-300 rounded-lg bg-slate-100" target="_blank" href={`${oneProject.url}`}>
             <Globe className="w-5 my-auto" />
             <p className=" my-auto">Visit site</p>
           </Link>
