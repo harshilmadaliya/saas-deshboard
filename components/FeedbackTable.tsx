@@ -47,12 +47,16 @@ export interface DensityInstance {
 // Use declaration merging to add our new feature APIs and state types to TanStack Table's existing types.
 declare module "@tanstack/react-table" {
   //merge our new feature's state with the existing table state
-  interface TableState extends DensityTableState {}
+  interface TableState extends DensityTableState {
+    random: string;
+  }
   //merge our new feature's options with the existing table options
-  interface TableOptionsResolved<TData extends RowData>
-    extends DensityOptions {}
   //merge our new feature's instance APIs with the existing table instance APIs
-  interface Table<TData extends RowData> extends DensityInstance {}
+  interface Table<TData extends RowData> extends DensityInstance {
+    nothind : string
+  }
+    interface TableOptionsResolved<TData extends RowData> extends DensityOptions {
+  }
   // if you need to add cell instance APIs...
   // interface Cell<TData extends RowData, TValue> extends DensityCell
   // if you need to add row instance APIs...
@@ -142,9 +146,9 @@ function FeedbackTable(props: any) {
         footer: (props) => props.column.id,
       },
       {
-        accessorKey: 'rating',
-        header: 'rating',
-        footer: props => props.column.id,
+        accessorKey: "rating",
+        header: "rating",
+        footer: (props) => props.column.id,
       },
       // {
       //   accessorKey: 'status',
@@ -177,8 +181,6 @@ function FeedbackTable(props: any) {
     },
     onDensityChange: setDensity, //using the new onDensityChange option, TS is still happy :)
   });
-
-
 
   return (
     <div className="p-2">
@@ -275,7 +277,7 @@ function FeedbackTable(props: any) {
         </tbody>
       </table>
       <div className="h-2 mt-5" />
-      
+
       <div className="flex items-center gap-2  justify-between">
         <div>
           <span className="flex items-center gap-1">

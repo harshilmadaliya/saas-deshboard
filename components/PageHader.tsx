@@ -18,12 +18,13 @@ const PageHader = () => {
           <div>
             <SignedOut>
               <div className="flex gap-3">
-                <SignInButton
-                  children={<Button className="bg-black">Sign In</Button>}
-                />
-                <SignUpButton
-                  children={<Button className="bg-black">Sign Up</Button>}
-                />
+                <SignInButton>
+                  <Button className="bg-black">Sign In</Button>
+                  </SignInButton>
+                <SignUpButton>
+                  <Button className="bg-black">Sign Up</Button>
+                  </SignUpButton>
+                
               </div>
             </SignedOut>
             <SignedIn>
