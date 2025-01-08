@@ -39,21 +39,21 @@ const page = async ({ params }: any) => {
         </Link>
       </div>
       <hr />
-      <div className="flex justify-between my-5 ">
-        <div className="w-3/4">
+      <div className="md:flex justify-between my-5 ">
+        <div className="mx-3">
           <h1 className="text-4xl font-semibold text-slate-800">
             {oneProject.name}
           </h1>
-          <p className="">{oneProject.description}</p>
+          <p className="">{oneProject.description}sncs csc sacsakcasjcklsanciascmascjsakc asjcklks casnciascniasjcksac klajc</p>
         </div>
-        <div className="my-auto flex gap-3">
+        <div className="md:my-auto mx-2 my-5 flex gap-3">
           <Link className=" flex gap-1 px-2 py-1 border-2 border-slate-300 rounded-lg bg-slate-100" href={`/project/${oneProject.id}/instructions`}>
             {/* <Globe className="w-5 my-auto" /> */}
             <p className=" my-auto">Instructions</p>
           </Link>
           <Link className=" flex gap-1 px-2 py-1 border-2 border-slate-300 rounded-lg bg-slate-100" target="_blank" href={`${oneProject.url}`}>
             <Globe className="w-5 my-auto" />
-            <p className=" my-auto">Visit site</p>
+            <p className=" text-nowrap my-auto">Visit site</p>
           </Link>
         </div>
       </div>

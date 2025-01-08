@@ -19,8 +19,8 @@ type props = {
 
 const ProjectList = (props: props) => {
   return (
-    <div className="mb-20">
-      <div className="grid grid-cols-3 gap-5 ">
+    <div className="mb-32">
+      <div className="grid md:grid-cols-3 md:gap-5 mx-3 grid-cols-none gap-3">
         {props.projects.map((projectDetail) => (
           <div key={projectDetail.id} className="shadow-md rounded-md">
             <Card className="">

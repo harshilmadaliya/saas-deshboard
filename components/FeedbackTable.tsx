@@ -53,10 +53,10 @@ declare module "@tanstack/react-table" {
   //merge our new feature's options with the existing table options
   //merge our new feature's instance APIs with the existing table instance APIs
   interface Table<TData extends RowData> extends DensityInstance {
-    nothind : string
+    nothind: string;
   }
-    interface TableOptionsResolved<TData extends RowData> extends DensityOptions {
-  }
+  interface TableOptionsResolved<TData extends RowData>
+    extends DensityOptions {}
   // if you need to add cell instance APIs...
   // interface Cell<TData extends RowData, TValue> extends DensityCell
   // if you need to add row instance APIs...
@@ -194,64 +194,16 @@ function FeedbackTable(props: any) {
           Toggle Density
         </button>
       </div>
-      <table className="grid w-full">
-        <thead className="w-full">
-          {table.getHeaderGroups().map((headerGroup) => (
-            <tr className="grid grid-cols-4 w-full" key={headerGroup.id}>
-              {headerGroup.headers.map((header) => {
-                return (
-                  <th
-                    key={header.id}
-                    colSpan={header.colSpan}
-                    style={{
-                      //using our new feature
-                      padding:
-                        density === "sm"
-                          ? "4px"
-                          : density === "md"
-                          ? "8px"
-                          : "16px",
-                      transition: "padding 0.2s",
-                    }}
-                    className=""
-                  >
-                    <div
-                      {...{
-                        className: header.column.getCanSort()
-                          ? "cursor-pointer select-none"
-                          : "",
-                        onClick: header.column.getToggleSortingHandler(),
-                      }}
-                      className="bg-slate-300 rounded-t-md py-2 w-full"
-                    >
-                      {flexRender(
-                        header.column.columnDef.header,
-                        header.getContext()
-                      )}
-                      {{
-                        asc: " 🔼",
-                        desc: " 🔽",
-                      }[header.column.getIsSorted() as string] ?? null}
-                    </div>
-                    {header.column.getCanFilter() ? (
-                      <div>
-                        <Filter column={header.column} table={table} />
-                      </div>
-                    ) : null}
-                  </th>
-                );
-              })}
-            </tr>
-          ))}
-        </thead>
-        <tbody>
-          {table.getRowModel().rows.map((row) => {
-            return (
-              <tr className="grid grid-cols-4" key={row.id}>
-                {row.getVisibleCells().map((cell) => {
+      <div className="overflow-x-auto">
+        <table className="w-full overflow-x-auto">
+          <thead className="">
+            {table.getHeaderGroups().map((headerGroup) => (
+              <tr className="" key={headerGroup.id}>
+                {headerGroup.headers.map((header) => {
                   return (
-                    <td
-                      key={cell.id}
+                    <th
+                      key={header.id}
+                      colSpan={header.colSpan}
                       style={{
                         //using our new feature
                         padding:
@@ -262,23 +214,73 @@ function FeedbackTable(props: any) {
                             : "16px",
                         transition: "padding 0.2s",
                       }}
+                      className=""
                     >
-                      {flexRender(
-                        cell.column.columnDef.cell,
-                        cell.getContext()
-                      )}
-                      <hr />
-                    </td>
+                      <div
+                        {...{
+                          className: header.column.getCanSort()
+                            ? "cursor-pointer select-none"
+                            : "",
+                          onClick: header.column.getToggleSortingHandler(),
+                        }}
+                        className="bg-slate-300 rounded-t-md py-2 w-full p-10"
+                      >
+                        {flexRender(
+                          header.column.columnDef.header,
+                          header.getContext()
+                        )}
+                        {{
+                          asc: " 🔼",
+                          desc: " 🔽",
+                        }[header.column.getIsSorted() as string] ?? null}
+                      </div>
+                      {header.column.getCanFilter() ? (
+                        <div>
+                          <Filter column={header.column} table={table} />
+                        </div>
+                      ) : null}
+                    </th>
                   );
                 })}
               </tr>
-            );
-          })}
-        </tbody>
-      </table>
+            ))}
+          </thead>
+          <tbody>
+            {table.getRowModel().rows.map((row) => {
+              return (
+                <tr className="" key={row.id}>
+                  {row.getVisibleCells().map((cell) => {
+                    return (
+                      <td
+                        key={cell.id}
+                        style={{
+                          //using our new feature
+                          padding:
+                            density === "sm"
+                              ? "4px"
+                              : density === "md"
+                              ? "8px"
+                              : "16px",
+                          transition: "padding 0.2s",
+                        }}
+                      >
+                        {flexRender(
+                          cell.column.columnDef.cell,
+                          cell.getContext()
+                        )}
+                        <hr />
+                      </td>
+                    );
+                  })}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
       <div className="h-2 mt-5" />
 
-      <div className="flex items-center gap-2  justify-between">
+      <div className="flex flex-col md:flex-row items-center gap-2  justify-between mb-10 ">
         <div>
           <span className="flex items-center gap-1">
             Go to page:
@@ -289,7 +291,7 @@ function FeedbackTable(props: any) {
                 const page = e.target.value ? Number(e.target.value) - 1 : 0;
                 table.setPageIndex(page);
               }}
-              className="border p-1 rounded w-16"
+              className="border-2 p-1 rounded w-10"
             />
           </span>
         </div>

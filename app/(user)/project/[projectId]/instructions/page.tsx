@@ -15,7 +15,7 @@ const page = async ({params} : any) => {
   }
 
   return (
-    <div className="mt-10 mb-20">
+    <div className="mt-10 mb-20 m-3">
       <div className="my-8">
         <Link className="flex text-blue-800" href={`/project/${projectId}`}>
           {" "}
