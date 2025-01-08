@@ -31,7 +31,7 @@ const page = async ({ params }: any) => {
 
   // const project = await db.select().from(users).where(eq(users.id, projectId));
   return (
-    <div>
+    <div className="mb-20">
       <div className="my-8">
         <Link className="flex text-blue-800" href={`/dashboard`}>
           {" "}
