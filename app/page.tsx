@@ -1,5 +1,6 @@
 import Image from "next/image";
 import InfiniteSlider from '../components/InfiniteSlider';
+import Orques from '../components/Orques';
 
 export default function Home() {
   return (
@@ -99,6 +100,7 @@ export default function Home() {
           </div>
         </div>
       </div>
+        <Orques />
     </div>
   );
 }

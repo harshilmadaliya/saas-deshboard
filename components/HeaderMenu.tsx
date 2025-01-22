@@ -14,6 +14,8 @@ const menuLinks: MenuLink[] = [
   { title: "HOME", href: "/" },
   { title: "EXPLORE", href: "/dashboard" },
   { title: "BILLING", href: "/billing" },
+  { title: "About", href: "/about" },
+  { title: "Social", href: "/social" },
 ];
 
 export default function HeaderMenu() {
@@ -25,9 +27,8 @@ export default function HeaderMenu() {
 
   useGSAP(() => {
     // Initial setup
-    gsap.set(".menu-link", { 
+    gsap.set(".menu-link-inner", { 
       yPercent: 100,
-      opacity: 0 
     });
     
     gsap.set(".overlay", {
@@ -41,10 +42,10 @@ export default function HeaderMenu() {
         clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
         ease: "power4.inOut",
       })
-      .to(".menu-link", {
+      .to(".menu-link-inner", {
         yPercent: 0,
         opacity: 1,
-        duration: 0.6,
+        duration: 0.8,
         stagger: 0.1,
         ease: "power3.out",
       }, "-=0.4");
@@ -75,56 +76,60 @@ export default function HeaderMenu() {
           }`}
         />
         <div 
-          className={`w-8  h-0.5 bg-black transition-all duration-300 ${
+          className={`w-8 h-0.5 bg-black transition-all duration-300 ${
             open ? "-translate-x-2" : ""
           }`}
         />
       </button>
 
       {/* Overlay Menu */}
-      <div className="overlay fixed inset-0 bg-black flex justify-center items-center">
+      <div className="overlay fixed inset-0 bg-white flex justify-center items-center">
         {/* Close Button */}
         <button 
-          className="fixed top-5 lg:right-2 right-1.5 p-3 z-10"
+          className="fixed top-0 right-0 p-3 z-10"
           onClick={toggleMenu}
           aria-label="Close menu"
+          style={{
+            padding: `clamp(2rem, 2vw, 300rem) clamp(1rem, 1.5vw, 300rem)`,
+          }}
         >
           <div className="w-8 h-8 relative">
-            <div className={`absolute w-full h-0.5 bg-green-400 transition-all duration-300 ${
+            <div className={`absolute w-full h-0.5 bg-black transition-all duration-300 ${
               open ? "rotate-45 translate-y-0.5" : ""
             }`} />
-            <div className={`absolute w-full mt-1 h-0.5 bg-green-400 transition-all duration-300 ${
-              open ? "-rotate-45 -translate-y-0.5" : ""
+            <div className={`absolute w-full mt-1 h-0.5 bg-black transition-all duration-300 ${
+              open ? "-rotate-45 -translate-y-0.5 translate-x-1" : ""
             }`} />
           </div>
         </button>
 
         {/* Menu Content */}
         <nav 
-          className="w-[95%] lg:w-[60%] flex flex-col justify-center"
+          className="w-[95%] lg:w-[50%] flex flex-col justify-center"
           style={{
             padding: `clamp(1rem, 1vw, 3rem) clamp(1rem, 5vw, 5rem)`,
           }}
         >
           {menuLinks.map((link, index) => (
-            <Link 
-              key={link.href}
-              href={link.href}
-              className={`menu-link overflow-hidden ${
-                index % 2 === 0 ? "text-right" : ""
-              }`}
+            <div key={link.href} className="menu-link overflow-hidden">
+              <Link 
+                href={link.href}
+                className={`menu-link-inner block ${
+                  index % 2 === 0 ? "text-right text-black" : "text-green-500 italic"
+                }`}
                 onClick={toggleMenu}
-            >
-              <h1 
-                className="font-light tri uppercase text-green-400 hover:tracking-wider  transition-all duration-300"
-                style={{
-                  fontSize: `clamp(4rem, 9.5vw, 600rem)`,
-                  lineHeight: '1'
-                }}
               >
-                {link.title}
-              </h1>
-            </Link>
+                <h1 
+                  className="font-light tri uppercase hover:tracking-wider transition-all duration-300"
+                  style={{
+                    fontSize: `clamp(4rem, 7vw, 600rem)`,
+                    lineHeight: '1'
+                  }}
+                >
+                  {link.title}
+                </h1>
+              </Link>
+            </div>
           ))}
         </nav>
       </div>
