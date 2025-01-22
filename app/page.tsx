@@ -1,101 +1,104 @@
 import Image from "next/image";
+import InfiniteSlider from '../components/InfiniteSlider';
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <div className="w-full relative man scrollbar-thin ">
+      <div className="w-full h-screen flex justify-center items-center bg-white "
+      style={{
+        margin: `clamp(0.5rem, 0.5vw, 300rem) 0`,
+      }} 
+      >
+        <div 
+          className="w-[92.5%] lg:w-[70%] flex flex-col items-center justify-center"
+          style={{
+            gap: `clamp(0.5rem, 1.5rem, 3rem)`,
+          }}
+        >
+          <div className="w-full flex flex-col  items-start"
+           style={{
+            gap: `clamp(0.5rem, 1rem, 3rem)`,
+          }}
+          >
+          <div className="inline-block px-4 py-1.5 rounded-full font-semibold inter bg-green-100 text-black text-sm text-center">
+            BUILT FOR BETA STAGE AND APP TESTING
+          </div>
+            <div className="w-full flex flex-col space-y-6">
+              <h1 className="text-4xl man md:text-6xl text-left font-light text-navy-900 leading-none select-none">
+                Your <span className="text-green-500 select-text leading-none transition duration-500 cursor-pointer hover:italic">reviews</span> shaping the future—one idea at a time.
+              </h1>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+              <p className="text-lg text-black max-w-2xl">
+                Share your feedback, discover new innovations, and help startups grow smarter with every review.
+              </p>
+
+              {/* CTA Buttons */}
+              <div className="flex gap-2 justify-start">
+                <button 
+                  className="px-6 py-3 bg-green-400 border-2 border-black hover:bg-green-300
+                          transition-colors duration-300 text-black ibm font-semibold rounded-full"
+                >
+                  Get reviews
+                </button>
+                
+                <button 
+                  className="px-6 py-3 bg-white border-2 border-black hover:bg-black/5
+                          transition-colors duration-300 text-black ibm font-semibold rounded-full"
+                >
+                  Explore
+                </button>
+              </div>
+
+              {/* Testimonial */}
+              <div 
+                className="flex items-start"
+                style={{
+                  gap: `clamp(0.5rem, 1rem, 3rem)`,
+                }}
+              >
+                <div className=" w-[30%] lg:w-[10%] aspect-square rounded-full overflow-hidden flex-shrink-0">
+                  <Image
+                    src="/images/person.png"
+                    height={200}
+                    width={200}
+                    alt="Alex Johnson"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div 
+                  className="flex flex-col justify-between h-full items-start text-left"
+                  style={{
+                    gap: `clamp(0.5rem, 0.5rem, 3rem)`,
+                  }}
+                >
+                  <p className="text-black/90 lg:w-[60%]"
+                  style={{
+                    fontSize: `clamp(1rem, 1.25vw, 200rem)`,
+                  }}
+                  >
+                    "This platform gave me a voice in shaping how new apps and startups grow—it's game-changing."
+                  </p>
+                  <p className=" text-black/70"
+                  style={{
+                    fontSize: `clamp(1rem, 1.25vw, 100rem)`
+                  }}
+                  >
+                    Harshil Madaliya, Beta Tester
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Trusted By Section */}
+          <div className="w-full text-center items-center flex flex-col gap-6">
+            <p className="text-black">
+              Trusted by thousands of users to share insights on the latest ideas
+            </p>
+            <InfiniteSlider />
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </div>
     </div>
   );
 }

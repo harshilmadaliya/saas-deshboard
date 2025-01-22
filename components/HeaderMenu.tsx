@@ -1,100 +1,133 @@
 "use client";
-import {
-  CreditCard,
-  Folder,
-  Menu,
-  X,
-} from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useGSAP } from '@gsap/react';
+import gsap from 'gsap';
+
+interface MenuLink {
+  title: string;
+  href: string;
+}
+
+const menuLinks: MenuLink[] = [
+  { title: "HOME", href: "/" },
+  { title: "EXPLORE", href: "/dashboard" },
+  { title: "BILLING", href: "/billing" },
+];
 
 export default function HeaderMenu() {
-  const [open, setOpen] = useState(false);
-  const toggleOpen = () => {
-    setOpen(!open);
-  };
-  return (
-    <DropdownMenu onOpenChange={toggleOpen}>
-      <DropdownMenuTrigger asChild>
-        <Button
-          onClick={toggleOpen}
-          className="outline-none"
-          size={"sm"}
-          variant="outline"
-        >
-          {open ? <X /> : <Menu />}
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-56">
-        <DropdownMenuLabel>My Account</DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        <DropdownMenuGroup>
-          <DropdownMenuItem className="cursor-pointer" asChild>
-            <Link href={`/dashboard`}>
-              <Folder />
-              <span>Projects</span>
-            </Link>
-            {/* <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut> */}
-          </DropdownMenuItem>
-          <DropdownMenuItem>
-            <CreditCard />
-            <span>Billing</span>
-            {/* <DropdownMenuShortcut>⌘B</DropdownMenuShortcut> */}
-          </DropdownMenuItem>
-        </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuGroup>
-          {/* <DropdownMenuSub>
-              <DropdownMenuSubTrigger>
-                <UserPlus />
-                <span>Invite users</span>
-              </DropdownMenuSubTrigger>
-              <DropdownMenuPortal>
-                <DropdownMenuSubContent>
-                  <DropdownMenuItem>
-                    <Mail />
-                    <span>Email</span>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem>
-                    <MessageSquare />
-                    <span>Message</span>
-                  </DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem>
-                    <PlusCircle />
-                    <span>More...</span>
-                  </DropdownMenuItem>
-                </DropdownMenuSubContent>
-              </DropdownMenuPortal>
-            </DropdownMenuSub> */}
-        </DropdownMenuGroup>
+  const [open, setOpen] = useState<boolean>(false);
+  const t1 = useRef<gsap.core.Timeline | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
-        {/* <DropdownMenuSeparator /> */}
-        {/* <DropdownMenuItem>
-            <Github />
-            <span>GitHub</span>
-          </DropdownMenuItem> */}
-        {/* <DropdownMenuItem>
-            <LifeBuoy />
-            <span>Support</span>
-          </DropdownMenuItem> */}
-        {/* <DropdownMenuItem disabled>
-            <Cloud />
-            <span>API</span>
-          </DropdownMenuItem> */}
-        {/* <DropdownMenuSeparator /> */}
-      </DropdownMenuContent>
-    </DropdownMenu>
+  const toggleMenu = () => setOpen(prev => !prev);
+
+  useGSAP(() => {
+    // Initial setup
+    gsap.set(".menu-link", { 
+      yPercent: 100,
+      opacity: 0 
+    });
+    
+    gsap.set(".overlay", {
+      clipPath: "polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)"
+    });
+
+    // Create the main timeline
+    t1.current = gsap.timeline({ paused: true })
+      .to(".overlay", {
+        duration: 0.8,
+        clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
+        ease: "power4.inOut",
+      })
+      .to(".menu-link", {
+        yPercent: 0,
+        opacity: 1,
+        duration: 0.6,
+        stagger: 0.1,
+        ease: "power3.out",
+      }, "-=0.4");
+
+  }, { scope: containerRef });
+
+  useEffect(() => {
+    if (t1.current) {
+      if (open) {
+        t1.current.play();
+      } else {
+        t1.current.reverse();
+      }
+    }
+  }, [open]);
+
+  return (
+    <div ref={containerRef} className="relative z-50">
+      {/* Hamburger Button */}
+      <button 
+        className="flex flex-col items-center justify-center h-full space-y-0.5 transition-all duration-200"
+        onClick={toggleMenu}
+        aria-label="Toggle menu"
+      >
+        <div 
+          className={`w-8 h-0.5 bg-black transition-all duration-300 ${
+            open ? "translate-x-2" : ""
+          }`}
+        />
+        <div 
+          className={`w-8  h-0.5 bg-black transition-all duration-300 ${
+            open ? "-translate-x-2" : ""
+          }`}
+        />
+      </button>
+
+      {/* Overlay Menu */}
+      <div className="overlay fixed inset-0 bg-black flex justify-center items-center">
+        {/* Close Button */}
+        <button 
+          className="fixed top-5 lg:right-2 right-1.5 p-3 z-10"
+          onClick={toggleMenu}
+          aria-label="Close menu"
+        >
+          <div className="w-8 h-8 relative">
+            <div className={`absolute w-full h-0.5 bg-green-400 transition-all duration-300 ${
+              open ? "rotate-45 translate-y-0.5" : ""
+            }`} />
+            <div className={`absolute w-full mt-1 h-0.5 bg-green-400 transition-all duration-300 ${
+              open ? "-rotate-45 -translate-y-0.5" : ""
+            }`} />
+          </div>
+        </button>
+
+        {/* Menu Content */}
+        <nav 
+          className="w-[95%] lg:w-[60%] flex flex-col justify-center"
+          style={{
+            padding: `clamp(1rem, 1vw, 3rem) clamp(1rem, 5vw, 5rem)`,
+          }}
+        >
+          {menuLinks.map((link, index) => (
+            <Link 
+              key={link.href}
+              href={link.href}
+              className={`menu-link overflow-hidden ${
+                index % 2 === 0 ? "text-right" : ""
+              }`}
+                onClick={toggleMenu}
+            >
+              <h1 
+                className="font-light tri uppercase text-green-400 hover:tracking-wider  transition-all duration-300"
+                style={{
+                  fontSize: `clamp(4rem, 9.5vw, 600rem)`,
+                  lineHeight: '1'
+                }}
+              >
+                {link.title}
+              </h1>
+            </Link>
+          ))}
+        </nav>
+      </div>
+    </div>
   );
 }

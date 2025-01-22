@@ -2,8 +2,8 @@ import {
   ClerkProvider
 } from "@clerk/nextjs";
 import "./globals.css";
-import PageHader from "@/components/PageHader";
-import PageFooter from "@/components/PageFooter";
+import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
 
 export default function RootLayout({
   children,
@@ -13,10 +13,10 @@ export default function RootLayout({
   return (
     <ClerkProvider>
       <html lang="en">
-        <body>
-          <PageHader />
+        <body className="scrollbar-thin">
+          <Nav />
           {children}
-          <PageFooter />
+          <Footer />
         </body>
       </html>
     </ClerkProvider>

@@ -16,7 +16,7 @@ import createProject from "@/actions/CreateProject";
 import CreateProSubmmitBtn from "./CreateProSubmmitBtn";
 import { Plus } from "lucide-react";
 
-const CreateProBtn = () => {
+export const CreateProBtn = () => {
   return (
     <div>
       <Dialog>
@@ -81,4 +81,4 @@ const CreateProBtn = () => {
   );
 };
 
-export default CreateProBtn;
+
