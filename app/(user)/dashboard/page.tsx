@@ -49,8 +49,6 @@ const page = async () => {
             <p className="text-lg text-black/70 max-w-2xl text-center">
               Create, manage, and track all your projects in one place
             </p>
-className="px-6 py-3 bg-green-400 border-2 border-black hover:bg-green-300 transition-colors duration-300 text-black ibm font-semibold rounded-full flex items-center gap-2"
-
             <CreateProBtn />
               <Plus size={20} />
               New Project
@@ -65,7 +63,7 @@ className="px-6 py-3 bg-green-400 border-2 border-black hover:bg-green-300 trans
             {userProjects.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-16 px-4 border-2 border-dashed border-black/10 rounded-xl bg-black/5">
                 <p className="text-lg text-black/70 text-center max-w-md">
-                  Your project journey starts here. Click "New Project" to begin building something amazing.
+                  Your project journey starts here. Click {'"'}New Project{'"'} to begin building something amazing.
                 </p>
               </div>
             ) : (

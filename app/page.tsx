@@ -76,7 +76,7 @@ export default function Home() {
                     fontSize: `clamp(1rem, 1.25vw, 200rem)`,
                   }}
                   >
-                    "This platform gave me a voice in shaping how new apps and startups grow—it's game-changing."
+                    {'"'}This platform gave me a voice in shaping how new apps and startups grow—it{"'"}s game-changing.{'"'}
                   </p>
                   <p className=" text-black/70"
                   style={{
