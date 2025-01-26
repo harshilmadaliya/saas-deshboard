@@ -10,47 +10,38 @@ const FeedbackCards = ({ data, projectName, projectDescription, projectUrl, proj
     const cardsRef = useRef([]);
     const filterRef = useRef(null);
 
-    // Star rating renderer
-    const renderStars = (rating: number) => {
-        return Array.from({ length: 5 }, (_, index) => (
+    const renderStars = (rating: number) => (
+        Array.from({ length: 5 }, (_, index) => (
             <span
                 key={index}
                 className={`text-xl ${index < rating ? 'text-green-500' : 'text-gray-300'}`}
             >
                 ★
             </span>
-        ));
-    };
+        ))
+    );
 
-    // Filtering logic (same as previous implementation)
     const filteredAndSortedData = useMemo(() => {
-        let sortedData = [...data];
+        const sortedData = [...data];
 
         switch (filter) {
             case 'newest':
-                sortedData.sort((a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime());
-                break;
+                return sortedData.sort((a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime());
             case 'oldest':
-                sortedData.sort((a, b) => new Date(a.createdAt || 0).getTime() - new Date(b.createdAt || 0).getTime());
-                break;
+                return sortedData.sort((a, b) => new Date(a.createdAt || 0).getTime() - new Date(b.createdAt || 0).getTime());
             case 'low-rating':
-                sortedData.sort((a, b) => a.rating - b.rating);
-                break;
+                return sortedData.sort((a, b) => a.rating - b.rating);
             case 'high-rating':
-                sortedData.sort((a, b) => b.rating - a.rating);
-                break;
+                return sortedData.sort((a, b) => b.rating - a.rating);
             case 'name-asc':
-                sortedData.sort((a, b) => a.userName.localeCompare(b.userName));
-                break;
+                return sortedData.sort((a, b) => a.userName.localeCompare(b.userName));
             case 'name-desc':
-                sortedData.sort((a, b) => b.userName.localeCompare(a.userName));
-                break;
+                return sortedData.sort((a, b) => b.userName.localeCompare(a.userName));
+            default:
+                return sortedData;
         }
-
-        return sortedData;
     }, [data, filter]);
 
-    // Filter options
     const filterOptions = [
         { value: 'newest', label: 'Newest First' },
         { value: 'oldest', label: 'Oldest First' },
@@ -60,9 +51,7 @@ const FeedbackCards = ({ data, projectName, projectDescription, projectUrl, proj
         { value: 'name-desc', label: 'Name Z-A' }
     ];
 
-    // GSAP Animations
     useEffect(() => {
-        // Animate cards on mount or filter change
         gsap.fromTo(
             cardsRef.current,
             { opacity: 0, y: 50 },
@@ -75,7 +64,6 @@ const FeedbackCards = ({ data, projectName, projectDescription, projectUrl, proj
             }
         );
 
-        // Filter dropdown animation
         if (filterRef.current) {
             gsap.fromTo(
                 filterRef.current,
@@ -92,12 +80,7 @@ const FeedbackCards = ({ data, projectName, projectDescription, projectUrl, proj
 
     return (
         <div className="w-full relative man scrollbar-thin bg-white">
-            <div className=" mx-auto "
-                style={{
-                    padding: 'clamp(1rem, 7vw, 300rem) clamp(0.5rem, 5vw, 300rem) ',
-                }}
-            >
-                {/* Navigation and Filter Section */}
+            <div className="mx-auto" style={{ padding: 'clamp(1rem, 7vw, 300rem) clamp(0.5rem, 5vw, 300rem)' }}>
                 <div className="flex justify-between items-center mb-8">
                     <Link
                         href="/explore"
@@ -106,7 +89,6 @@ const FeedbackCards = ({ data, projectName, projectDescription, projectUrl, proj
                         <ChevronLeft className="mr-2" /> Back to Projects
                     </Link>
 
-                    {/* Advanced Filter Dropdown */}
                     <div className="relative" ref={filterRef}>
                         <button
                             onClick={() => setIsFilterOpen(!isFilterOpen)}
@@ -135,26 +117,14 @@ const FeedbackCards = ({ data, projectName, projectDescription, projectUrl, proj
                     </div>
                 </div>
 
-                {/* Project Header with Action Buttons */}
                 <div className="text-center mb-12">
-                    <h1
-                        className="text-4xl capitalize font-light text-navy-900 mb-6"
-                        style={{
-                            fontSize: `clamp(2rem, 4vw, 4rem)`,
-                        }}
-                    >
+                    <h1 className="text-4xl capitalize font-light text-navy-900 mb-6" style={{ fontSize: 'clamp(2rem, 4vw, 4rem)' }}>
                         {projectName}
                     </h1>
-                    <p
-                        className="text-black/80 max-w-7xl mx-auto my-6"
-                        style={{
-                            fontSize: `clamp(1rem, 1.25vw, 1.5rem)`,
-                        }}
-                    >
+                    <p className="text-black/80 max-w-7xl mx-auto my-6" style={{ fontSize: 'clamp(1rem, 1.25vw, 1.5rem)' }}>
                         {projectDescription}
                     </p>
 
-                    {/* Action Buttons */}
                     <div className="flex justify-center space-x-4">
                         <Link
                             href={`/project/${projectId}/instructions`}
@@ -173,7 +143,6 @@ const FeedbackCards = ({ data, projectName, projectDescription, projectUrl, proj
                     </div>
                 </div>
 
-                {/* Feedback Cards Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                     {filteredAndSortedData.map((feedback, index) => (
                         <div
@@ -184,18 +153,12 @@ const FeedbackCards = ({ data, projectName, projectDescription, projectUrl, proj
                             <div className="flex flex-col space-y-4 man">
                                 <div className="flex flex-col">
                                     <div className="flex justify-between items-center">
-                                        <h3 className="text-lg font-semibold text-black">
-                                            {feedback.userName}
-                                        </h3>
+                                        <h3 className="text-lg font-semibold text-black">{feedback.userName}</h3>
                                         <div>{renderStars(feedback.rating)}</div>
                                     </div>
-                                    <p className="text-black/70 text-sm">
-                                        {feedback.userEmail}
-                                    </p>
+                                    <p className="text-black/70 text-sm">{feedback.userEmail}</p>
                                 </div>
-                                <p className="text-black/90 text-lg italic text-base">
-                                    {feedback.message}
-                                </p>
+                                <p className="text-black/90 text-lg italic text-base">{feedback.message}</p>
                             </div>
                         </div>
                     ))}

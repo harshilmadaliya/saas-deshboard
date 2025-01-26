@@ -96,7 +96,7 @@ const AboutPage = () => {
                             fontSize: `clamp(1rem, 1.25vw, 1.5rem)`,
                         }}
                     >
-                        We're building a platform where user insights become the catalyst for breakthrough technologies and meaningful product evolution.
+                        We{"'"}re building a platform where user insights become the catalyst for breakthrough technologies and meaningful product evolution.
                     </p>
                     <Link
                         href="/explore"
