@@ -71,12 +71,12 @@ const Orques = () => {
 
   useEffect(() => {
     const text = "Empower every startup and app to thrive with your reviews—turning insights into success, all while keeping it simple and impactful.";
-    
+
     // Set initial states
-    gsap.set(textRef.current, { 
+    gsap.set(textRef.current, {
       opacity: 0,
     });
-    
+
     gsap.set(headlineRef.current, {
       filter: 'blur(35px)',
       opacity: 1,
@@ -94,21 +94,21 @@ const Orques = () => {
     // Add animations to timeline
     tl.to(headlineRef.current, {
       filter: 'blur(0px)',
-      duration: 2,
+      duration: 1,
       ease: "power2.out"
     })
-    .to(textRef.current, {
-      opacity: 1,
-      duration: 0.5,
-    }, "-=1.5")
-    .to(textRef.current, {
-      duration: 2.5,
-      text: {
-        value: text,
-        speed: 35,
-      },
-      ease: "none",
-    }, "-=1");
+      .to(textRef.current, {
+        opacity: 1,
+        duration: 0.5,
+      }, "-=1.5")
+      .to(textRef.current, {
+        duration: 2.5,
+        text: {
+          value: text,
+          speed: 35,
+        },
+        ease: "none",
+      }, "-=1");
 
     // Infinite scroll animations (keep the same as before)
     if (upperLayerRef.current && lowerLayerRef.current) {
@@ -151,41 +151,43 @@ const Orques = () => {
 
   return (
     <div className="min-h-screen man bg-white flex flex-col  overflow-hidden"
-    style={{
+      style={{
         padding: `clamp(1rem, 1.5vw, 300rem) clamp(1rem, 1.5vw, 300rem)`,
         gap: `clamp(1rem, 1vw, 300rem)`,
-    }}
+      }}
     >
       {/* Headline container with fixed height */}
-      <div 
+      <div
         ref={headlineRef}
         className="relative  w-[100%] lg:w-[70%] md:h-[240px]  mx-auto font-light  flex items-center justify-center"
       >
         <div
-          ref={textRef}
+
           className="text-4xl man   md:text-5xl font-light text-slate-800"
-        />
+        >
+          Empower every startup and app to thrive with your reviews—turning insights into success, all while keeping it simple and impactful.
+        </div>
       </div>
 
       {/* Rest of the component remains the same */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6    w-[100%] lg:w-[75%]      mx-auto ">
         {questions.map((item, index) => (
-          <div 
-          style={{
-            padding: `clamp(1rem, 1.25vw, 300rem)`,
-          }}  
-          key={index}
+          <div
+            style={{
+              padding: `clamp(1rem, 1.25vw, 300rem)`,
+            }}
+            key={index}
             className=" bg-white rounded-2xl border-2  flex flex-col justify-between border-black/40  transition-all"
           >
             <p className="text-lg text-black mb-4"
-            style={{
+              style={{
                 fontSize: `clamp(1.25rem, 1.5vw, 300rem)`,
-            }}
+              }}
             >{item.question}</p>
             <div className=" text-black ibm"
-            style={{
+              style={{
                 fontSize: `clamp(1rem, 0.5vw, 300rem)`,
-            }}
+              }}
             >
               <p className="font-medium">{item.author}</p>
               <p>{item.role}</p>
@@ -195,21 +197,21 @@ const Orques = () => {
       </div>
       {/* Lower Layer - Moving Right */}
       <div className="relative w-full overflow-hidden">
-        <div 
+        <div
           ref={lowerLayerRef}
           className="flex space-x-8 absolute"
         >
           {duplicatedLowerFeatures.map((feature, index) => (
-            <div 
+            <div
               key={index}
               className="flex items-center space-x-2 p-4 bg-slate-50 rounded-lg whitespace-nowrap"
             >
-              <svg 
+              <svg
                 className="checkmark w-5 h-5 text-teal-500"
                 viewBox="0 0 20 20"
                 fill="currentColor"
               >
-                <path 
+                <path
                   fillRule="evenodd"
                   d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
                   clipRule="evenodd"

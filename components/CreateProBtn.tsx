@@ -21,7 +21,7 @@ export const CreateProBtn = () => {
     <div>
       <Dialog>
         <DialogTrigger asChild>
-          <Button className="rounded-full"><Plus /></Button>
+          <Button className="rounded-full man"><Plus /> New Project</Button>
         </DialogTrigger>
         <DialogContent className="rounded-md w-5/6">
           <DialogHeader>

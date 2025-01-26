@@ -11,41 +11,42 @@ type Props = {
 
 const ProjectList = (props: Props) => {
   return (
-    <div className="mb-32 man">
-      <div 
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mx-auto w-[100%] lg:w-[90%]"
+    <div className="mb-2  man w-full">
+      <div
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 mx-auto w-[100%] lg:w-[90%]"
         style={{
-          gap: `clamp(1rem, 2vw, 2rem)`
+          gap: `clamp(1rem, 2vw, 2rem)`,
+          padding: `clamp(0.5rem, 1.25vw, 2rem)`
         }}
       >
         {props.projects.map((projectDetail) => (
-          <div 
-            key={projectDetail.id} 
-            className="group relative  bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
+          <div
+            key={projectDetail.id}
+            className="group relative shadow-lg   bg-green-50 transition-all duration-300 hover:-translate-y-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
             style={{
               borderRadius: `clamp(0.5rem, 1vw, 0.75rem)`,
               padding: `clamp(1rem, 2vw, 1.5rem)`
             }}
           >
             {/* Card Header */}
-            <div 
+            <div
               className="flex flex-col"
               style={{
                 gap: `clamp(0.5rem, 1vw, 0.75rem)`
               }}
             >
-              <h3 
-                className="font-medium ibm text-black"
+              <h3
+                className="font-medium man font-bold text-black"
                 style={{
-                  fontSize: `clamp(1.5rem, 2vw, 1.5rem)`
+                  fontSize: `clamp(1.5rem, 1.5vw, 150rem)`
                 }}
               >
                 {projectDetail.name}
               </h3>
-              <p 
+              <p
                 className="text-black/70"
                 style={{
-                  fontSize: `clamp(0.875rem, 1vw, 1rem)`,
+                  fontSize: `clamp(0.875rem, 1vw, 100rem)`,
                   minHeight: `clamp(3rem, 4vw, 4rem)`
                 }}
               >
@@ -56,7 +57,7 @@ const ProjectList = (props: Props) => {
             {/* Card Footer */}
             <div className="mt-6 flex justify-end">
               <Link href={`/project/${projectDetail.id}`}>
-                <button 
+                <button
                   className="rounded-full bg-green-400 px-6 py-2 text-black border-2 border-black
                            transition-colors duration-300 hover:bg-green-300 font-medium man "
                   style={{

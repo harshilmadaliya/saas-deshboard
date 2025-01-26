@@ -8,6 +8,7 @@ const logos = [
   { src: "/images/cooked.png", alt: "Cooled" },
   { src: "/images/cooked.png", alt: "Hayley Nenzes" },
   { src: "/images/cooked.png", alt: "Just Human" },
+  { src: "/images/cooked.png", alt: "Just Human" },
 ];
 
 const InfiniteSlider = () => {
@@ -16,17 +17,17 @@ const InfiniteSlider = () => {
   const secondSliderRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const duration = 30;
-    
+    const duration = 20;
+
     const tl = gsap.timeline({ repeat: -1 });
-    
+
     if (firstSliderRef.current && secondSliderRef.current) {
       tl.to(firstSliderRef.current, {
         xPercent: -100,
         duration: duration,
         ease: "none",
       });
-      
+
       tl.to(secondSliderRef.current, {
         xPercent: -100,
         duration: duration,
@@ -40,7 +41,7 @@ const InfiniteSlider = () => {
   }, []);
 
   return (
-    <div className="overflow-hidden relative w-[50%]">
+    <div className="overflow-hidden relative w-[70%]">
       <div className="flex space-x-4" ref={sliderRef}>
         <div className="flex space-x-4 items-center" ref={firstSliderRef}>
           {logos.map((logo, index) => (

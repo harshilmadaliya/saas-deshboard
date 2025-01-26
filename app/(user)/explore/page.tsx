@@ -21,18 +21,18 @@ const page = async () => {
     .where(eq(users.userId, userId));
 
   return (
-    <div className="w-full min-h-screen items-center bg-white">
+    <div className="w-full min-h-screen items-center lg:bg-green-100">
       <main className="w-full flex items-center  justify-center">
-        <div 
+        <div
           className="w-[92.5%] lg:w-[70%] flex flex-col items-center"
           style={{
-            gap: `clamp(2rem, 4vw, 4rem)`,
-            paddingTop: `clamp(2rem, 4vw, 4rem)`,
-            paddingBottom: `clamp(2rem, 4vw, 4rem)`
+            gap: `clamp(2rem, 2vw, 4rem)`,
+            paddingTop: `clamp(2rem, 7vw, 40rem)`,
+            paddingBottom: `clamp(2rem, 1vw, 4rem)`
           }}
         >
           {/* Header Section */}
-          <div className="inline-block px-4 py-1.5 rounded-full font-semibold inter bg-green-100 text-black text-sm text-center">
+          <div className="inline-block px-4 py-1.5 rounded-full font-semibold inter bg-green-200 text-black text-sm text-center">
             YOUR WORKSPACE
           </div>
 
@@ -43,15 +43,13 @@ const page = async () => {
             }}
           >
             <h1 className="text-4xl man md:text-5xl font-light text-navy-900 leading-none text-center">
-              Your <span className="text-green-500 transition duration-500 hover:italic cursor-pointer">projects</span> hub
+              Your <span className="text-green-600 transition duration-500 hover:italic cursor-pointer">Projects</span> hub
             </h1>
-            
+
             <p className="text-lg text-black/70 max-w-2xl text-center">
               Create, manage, and track all your projects in one place
             </p>
             <CreateProBtn />
-              <Plus size={20} />
-              New Project
           </div>
 
           {/* Projects List Section */}
@@ -60,22 +58,23 @@ const page = async () => {
               marginTop: `clamp(1rem, 2vw, 2rem)`
             }}
           >
-            {userProjects.length === 0 ? (
-              <div className="flex flex-col items-center justify-center py-16 px-4 border-2 border-dashed border-black/10 rounded-xl bg-black/5">
-                <p className="text-lg text-black/70 text-center max-w-md">
-                  Your project journey starts here. Click {'"'}New Project{'"'} to begin building something amazing.
-                </p>
-              </div>
-            ) : (
-              <div className="grid gap-6 w-full">
-                <ProjectList 
-                  projects={userProjects}
-                />
-              </div>
-            )}
+
           </div>
         </div>
       </main>
+      {userProjects.length === 0 ? (
+        <div className="flex flex-col items-center justify-center py-16 px-4 border-2 border-dashed border-black/10 rounded-xl bg-black/5">
+          <p className="text-lg text-black/70 text-center max-w-md">
+            Your project journey starts here. Click {'"'}New Project{'"'} to begin building something amazing.
+          </p>
+        </div>
+      ) : (
+        <div className="grid gap-6 w-full">
+          <ProjectList
+            projects={userProjects}
+          />
+        </div>
+      )}
     </div>
   );
 };
