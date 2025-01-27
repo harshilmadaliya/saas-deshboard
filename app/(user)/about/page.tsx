@@ -8,35 +8,47 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Globe, Award, Users, Target } from 'lucide-react';
 
+
+
 // Register ScrollTrigger plugin
 gsap.registerPlugin(ScrollTrigger);
 
 const AboutPage = () => {
-    const sectionRefs = useRef([]);
+    // Create array to store multiple refs
+    const sectionRefs = useRef<Array<HTMLElement | null>>([]);
+
+    // Function to set refs
+    const addToRefs = (index: number) => (el: HTMLElement | null) => {
+        if (el) {
+            sectionRefs.current[index] = el;
+        }
+    };
 
     useEffect(() => {
         // Animate sections on scroll
-        sectionRefs.current.forEach((section, index) => {
-            gsap.fromTo(
-                section,
-                {
-                    opacity: 0,
-                    y: 50,
-                    scale: 0.9
-                },
-                {
-                    opacity: 1,
-                    y: 0,
-                    scale: 1,
-                    duration: 0.8,
-                    ease: 'power2.out',
-                    scrollTrigger: {
-                        trigger: section,
-                        start: 'top 80%',
-                        toggleActions: 'play none none reverse'
+        sectionRefs.current.forEach((section) => {
+            if (section) {
+                gsap.fromTo(
+                    section,
+                    {
+                        opacity: 0,
+                        y: 50,
+                        scale: 0.9
+                    },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        scale: 1,
+                        duration: 0.8,
+                        ease: 'power2.out',
+                        scrollTrigger: {
+                            trigger: section,
+                            start: 'top 80%',
+                            toggleActions: 'play none none reverse'
+                        }
                     }
-                }
-            );
+                );
+            }
         });
     }, []);
 
@@ -57,6 +69,7 @@ const AboutPage = () => {
             description: "Rigorous validation and thoughtful feedback mechanisms ensure meaningful, constructive contributions."
         }
     ];
+
     const TEAM = [
         {
             title: "Harshil Madaliya",
@@ -79,7 +92,7 @@ const AboutPage = () => {
             >
                 {/* Hero Section */}
                 <section
-                    ref={el => sectionRefs.current[0] = el}
+                    ref={addToRefs(0)}
                     className="text-center mb-20"
                 >
                     <h1
@@ -108,7 +121,7 @@ const AboutPage = () => {
 
                 {/* Feature Cards */}
                 <section
-                    ref={el => sectionRefs.current[1] = el}
+                    ref={addToRefs(1)}
                     className="grid md:grid-cols-3 gap-8 mb-20"
                 >
                     {featureCards.map((card, index) => (
@@ -131,7 +144,7 @@ const AboutPage = () => {
 
                 {/* Team Section */}
                 <section
-                    ref={el => sectionRefs.current[2] = el}
+                    ref={addToRefs(2)}
                     className="text-center"
                 >
                     <h2
@@ -149,20 +162,16 @@ const AboutPage = () => {
                                 className="bg-white border-2 border-green-100 rounded-2xl p-6 flex flex-col items-center"
                             >
                                 <div className="flex items-center sapce-x-2">
-                                    <h3 className="text-xl font-semibold text-navy-900  ">
-                                        {member.title}
-                                    </h3>
-                                    <div className="flex ">
-                                        <Link
-                                            href={member.link}
-                                            className="text-green-500 text-xl hover:text-green-700"
-                                        >
-                                            <LuLink />
-                                        </Link>
-                                        {/* Add more social links as needed */}
-                                    </div>
-                                </div>
+                                    <Link
+                                        href={member.link}
+                                        className="text-green-500 text-xl hover:text-green-700"
+                                    >
+                                        <h3 className="text-xl font-semibold hover:text-text-navy-700 text-navy-900">
+                                            {member.title}
+                                        </h3>
 
+                                    </Link>
+                                </div>
                                 <p className="text-black/70 mb-4">
                                     {member.description}
                                 </p>

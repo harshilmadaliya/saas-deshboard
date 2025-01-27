@@ -2,12 +2,11 @@ import { db } from "@/db";
 import React from "react";
 import { users } from "@/db/schema";
 import { eq } from "drizzle-orm";
-import FeedbackTable from "@/components/FeedbackTable";
 import Link from "next/link";
 import { ChevronLeft, Globe } from "lucide-react";
 import FeedbackCards from "@/components/FeedbackCards";
 
-const page = async ({ params }: any) => {
+const page = async ({ params }) => {
   const { projectId } = await params;
 
   // if (!projectId) {
