@@ -4,11 +4,33 @@ import Link from 'next/link';
 import { ChevronLeft, Globe, Filter } from 'lucide-react';
 import { gsap } from 'gsap';
 
-const FeedbackCards = ({ data, projectName, projectDescription, projectUrl, projectId }: any) => {
+interface Feedback {
+    userName: string;
+    userEmail: string;
+    rating: number;
+    message: string;
+    createdAt?: string;
+}
+
+interface FeedbackCardsProps {
+    data: Feedback[];
+    projectName: string;
+    projectDescription: string;
+    projectUrl: string;
+    projectId: string;
+}
+
+const FeedbackCards = ({ data, projectName, projectDescription, projectUrl, projectId }: FeedbackCardsProps) => {
     const [filter, setFilter] = useState('newest');
     const [isFilterOpen, setIsFilterOpen] = useState(false);
-    const cardsRef = useRef([]);
-    const filterRef = useRef(null);
+    // Change: Updated ref initialization
+    const cardsRef = useRef<Array<HTMLDivElement | null>>([]);
+    const filterRef = useRef<HTMLDivElement>(null);
+
+    // Function to set ref
+    const setCardRef = (el: HTMLDivElement | null, index: number) => {
+        cardsRef.current[index] = el;
+    };
 
     const renderStars = (rating: number) => (
         Array.from({ length: 5 }, (_, index) => (
@@ -52,8 +74,11 @@ const FeedbackCards = ({ data, projectName, projectDescription, projectUrl, proj
     ];
 
     useEffect(() => {
+        // Initialize the refs array with the correct length
+        cardsRef.current = cardsRef.current.slice(0, filteredAndSortedData.length);
+
         gsap.fromTo(
-            cardsRef.current,
+            cardsRef.current.filter(Boolean), // Filter out null refs
             { opacity: 0, y: 50 },
             {
                 opacity: 1,
@@ -147,7 +172,7 @@ const FeedbackCards = ({ data, projectName, projectDescription, projectUrl, proj
                     {filteredAndSortedData.map((feedback, index) => (
                         <div
                             key={index}
-                            ref={el => cardsRef.current[index] = el}
+                            ref={(el) => setCardRef(el, index)} // Change: Updated ref callback
                             className="bg-white border-2 border-green-100 rounded-2xl p-6 shadow-sm hover:shadow-lg transition-all duration-300 transform hover:-translate-y-2"
                         >
                             <div className="flex flex-col space-y-4 man">
