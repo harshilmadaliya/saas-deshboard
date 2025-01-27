@@ -17,13 +17,13 @@ const Footer = () => {
         </div>
         <div className="flex text-2xl justify-center md:justify-normal my-2 text-black/70 md:my-auto gap-3">
           <Link target="_blank" href="https://github.com/harshilmadaliya">
-            <Github size={24} />
+            <Github />
           </Link>
           <Link target="_blank" href="https://www.linkedin.com/in/harshil-madaliya-664217279/">
-            <Linkedin size={24} />
+            <Linkedin />
           </Link>
           <Link target="_blank" href="https://x.com/Harshilmadaliya?mx=2">
-            <Twitter size={24} />
+            <Twitter />
           </Link>
           <Link target="_blank" href="https://www.instagram.com/harshil__madaliya/">
             <Instagram />
