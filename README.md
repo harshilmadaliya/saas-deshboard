@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://YOUR_LIVE_URL">
+  <a href="https://feedio3.vercel.app">
     <img
       src="public/images/logo.svg"
       alt="Feedio Logo"
@@ -11,20 +11,20 @@
 <h1 align="center">Feedio — SaaS Feedback Collection & Project Dashboard</h1>
 
 <p align="center">
-  <a href="https://YOUR_LIVE_URL"><img height="20" src="https://img.shields.io/static/v1?label=status&message=live&color=success" alt="status" /></a>
+  <a href="https://feedio3.vercel.app"><img height="20" src="https://img.shields.io/static/v1?label=status&message=live&color=success" alt="status" /></a>
   <img height="20" src="https://img.shields.io/github/stars/harshilmadaliya/saas-deshboard" alt="stars" />
   <a href="https://x.com/Harshilmadaliya" target="_blank"><img height="20" src="https://img.shields.io/badge/x-Harshilmadaliya-000000" alt="X" /></a>
   <a href="https://linkedin.com/in/harshilmadaliya0" target="_blank"><img height="20" src="https://img.shields.io/badge/linkedin-harshilmadaliya0-0A66C2?logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
 </p>
 
 <div align="center">
-  <a href="https://YOUR_LIVE_URL">Website</a>
+  <a href="https://feedio3.vercel.app">Website</a>
   &nbsp;&nbsp;•&nbsp;&nbsp;
   <a href="https://github.com/harshilmadaliya/saas-deshboard">GitHub</a>
   &nbsp;&nbsp;•&nbsp;&nbsp;
   <a href="https://x.com/Harshilmadaliya">Twitter</a>
   &nbsp;&nbsp;•&nbsp;&nbsp;
-  <a href="https://YOUR_LIVE_URL/about">About</a>
+  <a href="https://feedio3.vercel.app/about">About</a>
   &nbsp;&nbsp;•&nbsp;&nbsp;
   <a href="https://github.com/harshilmadaliya/saas-deshboard/issues/new">Issues</a>
   <br />
@@ -40,9 +40,9 @@
 
 Feedio is a SaaS feedback collection platform and project dashboard built for beta-stage apps and startups. Create a project in seconds, drop a lightweight two-line embeddable widget into any website, and manage all incoming user reviews and star ratings from one focused workspace.
 
-Live at [**Feedio**](https://YOUR_LIVE_URL).
+Live at [**Feedio**](https://feedio3.vercel.app/).
 
-```bash
+<!-- ```bash
 npm install          # install dependencies
 npm run dev          # start the development server (http://localhost:3000)
 npm run build        # build for production
@@ -50,7 +50,7 @@ npm run start        # start the production server
 npm run lint         # run ESLint
 npm run db:push      # push Drizzle schema to PostgreSQL
 npm run db:studio    # open Drizzle Studio
-```
+``` -->
 
 ## Features
 
@@ -77,7 +77,7 @@ npm run db:studio    # open Drizzle Studio
 | **Database & ORM** | PostgreSQL (`postgres`) + Drizzle ORM 0.37 (`drizzle-kit` / Supabase migrations) |
 | **Deployment** | Vercel |
 
-## Install
+<!-- ## Install
 
 > **Prerequisites:** Node.js 20+, a PostgreSQL database (e.g., Supabase), a Clerk application, and a deployed feedback widget bundle URL.
 
@@ -85,8 +85,8 @@ npm run db:studio    # open Drizzle Studio
 git clone [https://github.com/harshilmadaliya/saas-deshboard.git](https://github.com/harshilmadaliya/saas-deshboard.git)
 cd saas-deshboard
 npm install
-```
-
+``` -->
+<!-- 
 ### Configure
 
 Create a `.env` or `.env.local` file in the project root:
@@ -117,7 +117,7 @@ Open [http://localhost:3000](http://localhost:3000).
 ```sh
 npm run build
 npm run start
-```
+``` -->
 
 ## How the Feedback Widget Works
 
